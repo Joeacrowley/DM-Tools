@@ -131,8 +131,8 @@ df %>% count(ben_cheat, NatFrEst) %>% print(n=100)
 
 Now we set right = T...
 
--   Now breaks are 1-10, 11-20, 21-30, etc,\
--   meaning 100 is included
+- Now breaks are 1-10, 11-20, 21-30, etc,\
+- meaning 100 is included
 
 However, it excludes zero, because include.lowest = F.
 
@@ -151,9 +151,9 @@ So, now also set include.lowest = T
 
 This is probably best:
 
--   breaks are 0-10, 11-20, 21-30,\
--   0 is included,\
--   and 100 is included.
+- breaks are 0-10, 11-20, 21-30,\
+- 0 is included,\
+- and 100 is included.
 
 ```{r}
 df <- df %>% mutate(ben_cheat = cut(
@@ -386,16 +386,22 @@ cut_number(zap_missing(df$NatFrEst), n = 5) %>% fct_count # equal ish for sure.
 Returns a numeric vector of cut points...
 
 ```{r}
-#| error: true
+
+NatFrEst_tmp <- haven::labelled_spss(
+  x = dplyr::coalesce(as.numeric(df$NatFrEst), 999),
+  labels = c("Missing" = 999),
+  na_values = 999
+)
+
 # max val is 999, it includes user NA
-quantile(df$NatFrEst)
+quantile(NatFrEst_tmp)
 ```
 
 <br>
 
 ```{r}
 # With zap_missing, the na_rm argument is required. 
-quantile(zap_missing(df$NatFrEst), na.rm=T)
+quantile(zap_missing(NatFrEst_tmp), na.rm=T)
 ```
 
 ### Can be matched with cut()
