@@ -8,10 +8,10 @@ Index to my data management notes in Quarto.
 
 Future topics to cover:
 
--   date handling,
+- date handling,
 
--   pivoting,
+- pivoting,
 
--   handle strings,
+- handle strings,
 
--   variable labels.
+- variable labels.

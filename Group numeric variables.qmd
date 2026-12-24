@@ -425,13 +425,11 @@ fct_count(na.omit(df$NatFrEst_quarts), prop = T)
 ```{r}
 #| error: true
 # Can return a single value if you needed a 10% cut point...
-quantile(df$NatFrEst, probs = 0.1)
+quantile(df$NatFrEst, probs = 0.1, na.rm = T)
 
 # Or very detailed sequences
-quantile(df$NatFrEst, probs = seq(0,1,0.1))
+quantile(df$NatFrEst, probs = seq(0,1,0.1), na.rm = T)
 
-# Now, exclude missing and return value at which we cross 90th percentile
-quantile(zap_missing(df$NatFrEst), probs = 0.9,na.rm =T)
 
 ```
 
